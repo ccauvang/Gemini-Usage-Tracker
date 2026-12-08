@@ -40,9 +40,7 @@ function render() {
     const has = !!(entry && entry.data);
     $('data').hidden = !has;
     $('empty').hidden = has;
-    $('tier').hidden = !has || !entry.data.tier || entry.data.tier === '--';
     if (!has) return;
-    $('tier').textContent = entry.data.tier;
     setRow('session', entry.data.session);
     setRow('weekly', entry.data.weekly);
     $('updated').textContent = `Updated ${ago(entry.updatedAt)}`;
